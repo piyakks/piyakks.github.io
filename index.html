@@ -16,179 +16,187 @@
 :root {
   color-scheme: light;
   --sea: #0d5561;
-  --sea-deep: #083c45;
-  --foam: #d5e9ea;
-  --ink: #0b2226;
-  --sub: #4c6165;
-  --line: #d3dcdd;
-  --red: #ff5a47;
-  --red-ink: #c22a18;
-  --gutter: max(5vw, 18px, (100vw - 1240px) / 2);
+  --deep: #083c45;
+  --ink: #0b1f23;
+  --sub: #52646a;
+  --line: #d9dfe0;
+  --red: #ff2d16;
+  --red-ink: #c92512;
+  --gutter: max(5vw, 20px, (100vw - 1200px) / 2);
+  --side: 232px; /* 섹션 제목 열 */
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   margin: 0; background: #fff; color: var(--ink); overflow-x: clip;
   font: 16px/1.65 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", system-ui, sans-serif;
   word-break: keep-all; overflow-wrap: anywhere;
 }
 h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
+a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-.band { padding: clamp(56px, 8vw, 112px) var(--gutter); }
-.wrap { max-width: 1240px; margin-inline: auto; }
-.sea { background: var(--sea); color: #fff; }
 
 /* 상단 바 */
 header {
-  position: sticky; top: 0; z-index: 10; background: #fff;
+  position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 0 var(--gutter); min-height: 60px;
+  padding: 0 var(--gutter); min-height: 56px;
 }
 header a { text-decoration: none; padding: 12px 0; }
-header > a { font-weight: 800; font-size: 18px; }
-nav { display: flex; gap: clamp(14px, 3vw, 34px); font-weight: 600; font-size: 15px; }
-nav a:hover { box-shadow: inset 0 -3px var(--red); }
+header > a { font-weight: 800; }
+nav { display: flex; gap: clamp(14px, 3vw, 32px); font-weight: 600; font-size: 15px; }
+nav a:hover { color: var(--red-ink); }
 
-/* 첫 화면 */
-.hero { overflow: hidden; }
-.intro { padding: 48px var(--gutter); }
-h1 { font-size: clamp(44px, 5vw, 68px); font-weight: 800; }
-.role { font-size: 18px; font-weight: 600; color: var(--foam); margin-top: 6px; }
-.lead { font-size: clamp(21px, 2vw, 27px); font-weight: 700; line-height: 1.42; margin-top: 30px; letter-spacing: -.015em; max-width: 19em; }
-.bio { margin-top: 16px; color: var(--foam); max-width: 33em; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.links a { border-radius: 6px; padding: 11px 18px; font-weight: 700; text-decoration: none; border: 1.5px solid rgb(255 255 255 / .55); }
-.links a:hover { border-color: #fff; background: var(--sea-deep); }
-.links a:first-child { background: var(--red); border-color: var(--red); color: var(--ink); }
-.links a:first-child:hover { background: #ff7869; border-color: #ff7869; }
-.scene { display: flex; }
-#map { display: block; flex: 3 1 0; height: clamp(400px, 38vw, 600px); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* 소개 */
+.hero { padding: clamp(36px, 4.5vw, 64px) var(--gutter) clamp(56px, 7vw, 96px); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 132px; align-items: end; }
+h1 { font-size: clamp(42px, 4.6vw, 60px); font-weight: 800; line-height: 1.1; }
+h1 span { font-size: 17px; font-weight: 600; letter-spacing: 0; color: var(--sub); margin-left: 8px; white-space: nowrap; }
+.lead { font-size: clamp(21px, 2vw, 26px); font-weight: 700; line-height: 1.45; letter-spacing: -.015em; margin-top: 18px; text-wrap: balance; }
+.bio { color: var(--sub); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; font-weight: 700; }
+.links a { padding: 8px 0; }
+.links a:first-child { color: var(--red-ink); }
+
+/* GT 이미지 → 모델 → 추론 결과 */
+.fig { display: grid; grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr); grid-template-rows: auto auto auto; margin-top: clamp(28px, 3.5vw, 48px); }
+.fig figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 10px; }
+.fig h2 { font-size: 18px; font-weight: 800; }
+.fig figure > svg { display: block; width: 100%; aspect-ratio: 900 / 640; border-radius: 4px; background: var(--sea); }
+.note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; color: var(--sub); font-size: 15px; line-height: 1.5; margin: 0; }
+.note button { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; margin: -8px 0; padding: 8px 0; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+#map { cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.o { fill: none; pointer-events: all; }
 .o:focus-visible { outline-color: #fff; }
-#ink path { fill: none; stroke-width: var(--w, 9); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-#tags text { fill: #fff; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: var(--sea-deep); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
-/* GT → 모델 → 추론 */
-.panel { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; align-content: center; flex: 2 1 0; background: var(--sea-deep); padding: 24px var(--gutter) 24px 32px; }
-.flow { flex: 1 1 100%; max-width: 520px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
-.flow svg { display: block; width: 100%; aspect-ratio: 900 / 640; background: #000; border: 2px solid #fff; }
-.flow .gt svg { --w: 24; border-color: var(--red); }
-.flow figcaption { color: var(--foam); font-size: 13px; line-height: 1.4; margin-top: 6px; }
-.flow figcaption b { display: block; color: #fff; font-size: 15px; }
-.model { display: flex; flex-direction: column; }
-.model div { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; }
-.flow .model svg { width: 56px; aspect-ratio: auto; background: none; border: 0; fill: var(--foam); }
-.out use { fill: #fff; opacity: 0; transition: opacity .35s; }
-.out use.on { opacity: 1; }
-.run .model svg { fill: var(--red); animation: pulse .45s ease-in-out infinite alternate; }
-.run .out svg { opacity: .45; }
-@keyframes pulse { to { transform: scale(1.14); } }
-.hint { flex: 1 1 170px; font-size: 14px; line-height: 1.5; }
-.hint b { display: block; font-size: 15px; }
-.hint button { font: inherit; font-weight: 700; color: #fff; background: none; border: 0; padding: 6px 0 0; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+#ink path { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#tags text { fill: #fff; font-size: 24px; font-weight: 800; paint-order: stroke; stroke: var(--deep); stroke-width: 7px; stroke-linejoin: round; pointer-events: none; }
+.model { text-align: center; }
+.net { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; }
+.net svg { width: 50px; fill: var(--sea); overflow: visible; }
+.model .note { justify-content: center; }
+.masks use { fill: #fff; opacity: 0; transition: opacity .4s; }
+.masks use.on { opacity: 1; }
+.run .net rect { animation: pass .6s ease-in-out infinite alternate; }
+.run .net rect:nth-child(2) { animation-delay: .1s; }
+.run .net rect:nth-child(3) { animation-delay: .2s; }
+.run .net rect:nth-child(4) { animation-delay: .3s; }
+.run .net rect:nth-child(5) { animation-delay: .4s; }
+@keyframes pass { to { fill: var(--red); } }
+
+/* 섹션 공통: 왼쪽 제목, 오른쪽 내용 */
+.band { padding: 0 var(--gutter); }
+.wrap { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
+.wrap > * { border-top: 1px solid var(--ink); padding: 28px 0 clamp(56px, 6.5vw, 88px); }
+.wrap > h2 { font-size: 22px; font-weight: 800; padding-right: 24px; }
+.go { font-weight: 700; display: inline-block; padding: 8px 0; }
 
 /* 논문 */
-h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; }
-.papers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 80px); margin-top: clamp(32px, 4vw, 56px); }
-.paper { display: flex; flex-direction: column; align-items: flex-start; }
-.paper h3 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 800; }
-.paper .full { font-weight: 600; font-size: 17px; line-height: 1.5; margin-top: 12px; }
-.paper .venue { margin-top: 14px; color: var(--sub); }
+.paper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 4vw, 56px); justify-items: start; align-items: start; }
+.paper + .paper { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.paper > * { grid-column: 1; }
+.paper h3 { font-size: clamp(27px, 2.7vw, 34px); font-weight: 800; line-height: 1.1; }
+.paper .full { font-weight: 600; line-height: 1.5; margin-top: 12px; }
+.paper .venue { font-size: 15px; margin: 12px 0 10px; color: var(--sub); }
 .paper .venue b { color: var(--ink); }
-.paper .abs { margin: 18px 0 20px; }
-.go { margin-top: auto; font-weight: 700; display: inline-block; padding: 8px 0; }
+.paper .abs { grid-column: 2; grid-row: 1 / -1; }
 
 /* 프로젝트: 평소엔 접힌 목록, 클릭하면 펼침 */
-.list { margin-top: clamp(20px, 3vw, 36px); border-top: 2px solid var(--ink); }
-.list + h2 { margin-top: clamp(56px, 7vw, 96px); }
-.p { border-bottom: 1px solid rgb(11 34 38 / .25); }
-.p summary { display: grid; grid-template-columns: 1fr 20px; gap: 16px; align-items: center; padding: 20px 0; cursor: pointer; list-style: none; }
+.wrap > .list { padding-top: 0; }
+.p { border-bottom: 1px solid var(--line); }
+.p summary { display: grid; grid-template-columns: 132px 1fr 20px; gap: 24px; align-items: center; padding: 16px 0; cursor: pointer; list-style: none; }
 .p summary::-webkit-details-marker { display: none; }
-.p summary::after { content: ""; width: 12px; height: 12px; justify-self: center; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+.p summary::after { content: ""; width: 11px; height: 11px; justify-self: center; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
 .p[open] summary::after { transform: translateY(3px) rotate(-135deg); }
-.p summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.p summary + div { padding: 12px 0 clamp(40px, 5vw, 64px); }
-.p h3 { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; }
-.kind { color: #36515a; font-size: 15px; margin-top: 4px; }
+.p summary img { width: 132px; height: 84px; object-fit: cover; border-radius: 4px; background: var(--line); }
+.p summary:hover h3 { color: var(--red-ink); }
+.p summary + div { padding: 16px 0 clamp(36px, 4vw, 52px); }
+.p h3 { font-size: clamp(18px, 1.6vw, 21px); font-weight: 700; }
+.kind { color: var(--sub); font-size: 15px; margin-top: 4px; }
 .why { display: grid; gap: 10px; }
-.why div { display: grid; grid-template-columns: 3.2em 1fr; }
+.why div { display: grid; grid-template-columns: 3em 1fr; }
 .why dt { font-weight: 700; }
-figcaption { font-size: 14px; line-height: 1.5; color: #36515a; margin-top: 10px; }
-.big { font-size: clamp(36px, 4vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+figcaption { font-size: 14px; line-height: 1.5; color: var(--sub); margin-top: 8px; }
+.big { font-size: clamp(32px, 3.2vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .big small { font-size: .5em; letter-spacing: 0; font-weight: 700; margin-left: .15em; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin-top: 30px; }
-.stats span { display: block; font-size: 14px; color: #36515a; }
-.split { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin-top: 28px; }
+.stats span { display: block; font-size: 14px; color: var(--sub); }
+.split { display: grid; gap: clamp(28px, 4vw, 52px); align-items: start; }
 .geo, .vr, .xr { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
-.tabs img { border: clamp(6px, .9vw, 11px) solid #101718; border-radius: clamp(12px, 1.6vw, 20px); width: 100%; }
-.tabs figure + figure { margin-top: clamp(24px, 4vw, 56px); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tabs img { border: 7px solid #101718; border-radius: 14px; width: 100%; }
 .cod { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .cod img { width: 100%; }
-.hit { margin-top: 28px; }
+.hit { margin-top: 26px; }
 .hit p:last-child { margin-top: 6px; }
 .hit .big { color: var(--red-ink); }
-.uav video { width: 100%; background: var(--sea-deep); }
-.uav .split { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 32px; }
-.bars { display: grid; gap: 22px; }
-.bars h4 { font-size: 16px; margin-bottom: 8px; }
-.bar { display: grid; grid-template-columns: 7.2em 1fr; gap: 10px; align-items: center; font-size: 15px; margin-top: 6px; }
-.bar i { display: flex; align-items: center; justify-content: flex-end; height: 30px; padding-right: 9px; background: var(--sea); color: #fff; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 72px; white-space: nowrap; }
-.bar i.a { background: var(--red); color: var(--ink); }
-.pale { background: var(--foam); }
+.uav video { width: 100%; background: var(--deep); }
+.uav .split { grid-template-columns: 1fr 1fr; margin-top: 28px; }
+.bars { display: grid; gap: 20px; }
+.bars h4 { font-size: 15px; margin-bottom: 6px; }
+.bar { display: grid; grid-template-columns: 7em 1fr; gap: 10px; align-items: center; font-size: 15px; margin-top: 6px; }
+.bar i { display: flex; align-items: center; justify-content: flex-end; height: 28px; padding-right: 9px; background: #8fa3a7; color: var(--ink); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 68px; white-space: nowrap; }
+.bar i.a { background: var(--sea); color: #fff; }
 .talk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .talk img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.say { grid-column: 1 / -1; background: #fff; padding: 18px 22px; display: grid; grid-template-columns: auto auto 1fr; gap: 6px 16px; align-items: center; font-weight: 700; font-size: 17px; }
+.say { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 4px; padding: 14px 18px; display: grid; grid-template-columns: auto auto 1fr; gap: 6px 14px; align-items: center; font-weight: 700; }
 .say s { text-decoration: none; color: var(--red-ink); }
 .say span { font-weight: 500; font-size: 14px; color: var(--sub); display: block; }
-.xr .in { display: flex; gap: 18px; align-items: center; margin-top: 28px; }
-.xr .in img { width: 128px; flex: none; }
+.xr .in { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
+.xr .in img { width: 112px; flex: none; }
 .xr .in p { font-size: 15px; }
 
-/* 이력 */
-.cv { display: grid; grid-template-columns: 1fr 1fr; }
-.cv > div { padding: clamp(48px, 6vw, 88px) var(--gutter); }
-.cv h2 { font-size: clamp(26px, 2.8vw, 36px); }
-.award { background: var(--red); }
-.award .big { font-size: clamp(60px, 8vw, 112px); margin: 18px 0 14px; }
-.award h3 { font-size: 21px; line-height: 1.4; }
-.award p { margin-top: 8px; }
-.cv ul { list-style: none; margin: 22px 0 44px; padding: 0; }
-.cv li { display: grid; grid-template-columns: 10.5em 1fr; padding: 12px 0; border-top: 1px solid var(--line); }
-.cv li span { color: var(--sub); font-variant-numeric: tabular-nums; }
-.cv li b { font-size: 17px; }
-.skills { margin-top: 18px; font-size: 18px; font-weight: 600; line-height: 1.8; }
+/* 수상, 학력, 기술 */
+.award { display: grid; grid-template-columns: 132px 1fr; gap: 24px; align-items: start; }
+.award .big { font-size: 60px; line-height: 1; color: var(--red-ink); }
+.award h3 { font-size: clamp(18px, 1.6vw, 21px); }
+.award h3 + p { margin: 6px 0; color: var(--sub); }
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 4vw, 56px); }
+.edu span { display: block; color: var(--sub); font-size: 15px; font-variant-numeric: tabular-nums; }
+.edu b { font-size: 19px; }
+.skills { font-size: 19px; font-weight: 600; }
 
 /* 연락처 */
-footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
-footer .mail { display: inline-block; font-size: clamp(22px, 3vw, 38px); font-weight: 800; margin-top: 16px; letter-spacing: -.02em; }
-footer .etc { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: flex-end; font-weight: 600; }
-footer .etc a { padding: 10px 0; }
+footer { background: var(--sea); color: #fff; padding: 0 var(--gutter); }
+footer .wrap > * { border: 0; padding: 48px 0; }
+.mail { display: inline-block; font-size: clamp(22px, 2.8vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.etc { display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 600; margin-top: 14px; }
+.etc a { padding: 8px 0; }
 
-@media (min-width: 901px) {
-  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 72px); align-items: start; }
-  .intro > * { grid-column: 1; }
-  .intro .lead { grid-column: 2; grid-row: 1 / span 2; margin-top: 10px; max-width: none; }
-  .intro .bio { grid-column: 2; grid-row: 3; max-width: 44em; }
-  .intro .links { grid-row: 3; margin-top: 20px; }
+@media (max-width: 1000px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .wrap > h2 { padding-bottom: 20px; }
+  .wrap > h2 + * { border-top: 0; padding-top: 0; }
+  .wrap > h2 + .list { border-top: 1px solid var(--line); }
+  footer .wrap > h2 { padding-bottom: 0; }
+  footer .wrap > h2 + * { padding-top: 12px; }
+  .intro { column-gap: 40px; align-items: start; }
+  .fig { grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr); }
+  .net { gap: 5px; }
+  .net svg { width: 40px; }
 }
-@media (max-width: 900px) {
-  .papers, .geo, .cod, .uav .split, .vr, .xr, .cv, footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  .intro { padding: 44px var(--gutter) 28px; }
-  .scene { flex-direction: column; }
-  #map { flex: none; width: 100%; height: auto; aspect-ratio: 900 / 640; }
-  .panel { flex: none; padding: 20px var(--gutter) 24px; }
+@media (max-width: 720px) {
+  .intro, .paper, .geo, .cod, .uav .split, .vr, .xr { grid-template-columns: minmax(0, 1fr); }
+  .bio { margin-top: 16px; }
+  .fig { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 22px; }
+  .fig figure { grid-row: auto; grid-template-rows: none; }
+  .fig .model { grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: 14px; }
+  .net { font-size: 0; }
+  .net svg { width: 44px; }
+  .model h2::before { content: "↓ "; }
+  .paper .abs { grid-column: 1; grid-row: auto; }
   .cod figure { order: 2; }
-  footer .etc { justify-content: flex-start; }
+  .p summary { grid-template-columns: 88px 1fr 16px; gap: 14px; }
+  .p summary img { width: 88px; height: 66px; }
+  .award { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #tags text { font-size: 32px; }
 }
 @media (max-width: 480px) {
-  #tags text { font-size: 32px; }
-  .flow .model svg { width: 40px; }
-  .say { grid-template-columns: 1fr; }
+  .edu, .say { grid-template-columns: 1fr; }
   .say i { display: none; }
-  .cv li { grid-template-columns: 1fr; }
+  h1 span { display: block; margin: 8px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -210,21 +218,26 @@ footer .etc a { padding: 10px 0; }
 
 <main id="top">
 
-<section class="hero sea" id="profile">
+<section class="hero" id="profile">
   <div class="intro">
-    <h1>이태훈</h1>
-    <p class="role">AI Researcher &amp; Developer</p>
-    <p class="lead">선 몇 개의 라벨로 객체를 분할하고, 누구나 쓸 수 있는 가벼운 AI를 연구합니다.</p>
-    <p class="bio">다양한 산업 환경의 영상 처리와 딥러닝 기반 객체 분할이 주 분야입니다. 원격 탐사처럼 복잡한 영상을 주로 다뤄 왔고, 지금은 Mamba 구조 기반 모델과 LLM·RAG로 사용자의 작업을 돕는 시스템을 함께 연구하고 있습니다.</p>
-    <div class="links">
-      <a href="mailto:yuyu3047@naver.com">메일 보내기</a>
-      <a href="https://github.com/piyakks" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.notion.so/CV-0e452dff79a08375b7bf810c87123239?source=copy_link" target="_blank" rel="noopener">이력서</a>
+    <div>
+      <h1>이태훈 <span>AI Researcher &amp; Developer</span></h1>
+      <p class="lead">선 몇 개의 라벨로 객체를 분할하고, 누구나 쓸 수 있는 가벼운 AI를 연구합니다.</p>
+    </div>
+    <div>
+      <p class="bio">다양한 산업 환경의 영상 처리와 딥러닝 기반 객체 분할이 주 분야입니다. 원격 탐사처럼 복잡한 영상을 주로 다뤄 왔고, 지금은 Mamba 구조 기반 모델과 LLM·RAG로 사용자의 작업을 돕는 시스템을 함께 연구하고 있습니다.</p>
+      <div class="links">
+        <a href="mailto:yuyu3047@naver.com">메일 보내기</a>
+        <a href="https://github.com/piyakks" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.notion.so/CV-0e452dff79a08375b7bf810c87123239?source=copy_link" target="_blank" rel="noopener">이력서</a>
+      </div>
     </div>
   </div>
 
-  <div class="scene">
-    <svg id="map" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" role="group" aria-label="항구를 위에서 내려다본 그림. 객체 위에 그은 선이 GT 라벨이 되고, 모델을 거친 추론 결과가 아래에 나옵니다.">
+  <div class="fig">
+    <figure>
+      <h2>GT 이미지</h2>
+      <svg id="map" viewBox="0 0 900 640" role="group" aria-label="항구를 위에서 내려다본 그림. 객체 위에 그은 선이 GT 라벨이 되고, 모델을 거친 추론 결과가 옆 그림에 나옵니다.">
       <defs>
         <path id="s-ship" transform="translate(430 345) rotate(-17)" d="M-215-38H128Q190-34 222 0 190 34 128 38H-215Q-228 0-215-38Z"/>
         <path id="s-plane" transform="translate(300 140) rotate(24)" d="M104 0Q98-11 76-12H26L-22-100H-42L-16-12-66-9-86-38H-100L-90 0-100 38H-86L-66 9-16 12-42 100H-22L26 12H76Q98 11 104 0Z"/>
@@ -235,6 +248,7 @@ footer .etc a { padding: 10px 0; }
         <linearGradient id="g-sea" x1="0" x2="1"><stop offset=".1" stop-color="#0d5561"/><stop offset=".5" stop-color="#11636f"/><stop offset="1" stop-color="#1a7a82"/></linearGradient>
         <linearGradient id="g-wake" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
       </defs>
+        <g id="world">
       <rect width="900" height="640" fill="url(#g-sea)"/>
       <g id="waves" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"></g>
       <!-- 부두 -->
@@ -243,48 +257,53 @@ footer .etc a { padding: 10px 0; }
       <path d="M900 240 758 297 820 470 638 535 678 640" fill="none" stroke="#eef3f2" stroke-width="7"/>
       <path d="M900 462 846 484 700 640" fill="none" stroke="#8fa19f" stroke-width="22"/>
       <path d="M900 462 846 484 700 640" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12"/>
-
-      <g class="o" data-k="tank1" aria-label="저장 탱크 1">
+      <g>
         <use href="#s-tank1" transform="translate(13 15)" fill="#7d908e"/><use href="#s-tank1" fill="#f7faf9"/>
         <path d="M844 318a38 38 0 0 1 0 76Z" fill="#d7e0de"/><circle cx="844" cy="356" r="9" fill="#a9b8b6"/>
       </g>
-      <g class="o" data-k="tank2" aria-label="저장 탱크 2">
+      <g>
         <use href="#s-tank2" transform="translate(15 18)" fill="#7d908e"/><use href="#s-tank2" fill="#f7faf9"/>
         <path d="M790 520a46 46 0 0 1 0 92Z" fill="#d7e0de"/><circle cx="790" cy="566" r="11" fill="#a9b8b6"/>
       </g>
       <path transform="translate(640 150) rotate(152)" d="M-210-36-38-12V12L-210 36-150 0Z" fill="url(#g-wake)"/>
-      <g class="o" data-k="boat" aria-label="작은 배 1">
+      <g>
         <use href="#s-boat" transform="translate(6 9)" fill="#073740"/><use href="#s-boat" fill="#f7faf9"/>
         <rect transform="translate(640 150) rotate(152)" x="-26" y="-9" width="28" height="18" fill="#f0b64a"/>
       </g>
       <path transform="translate(520 535) rotate(-152)" d="M-170-28-32-10V10L-170 28-120 0Z" fill="url(#g-wake)"/>
-      <g class="o" data-k="boat2" aria-label="작은 배 2">
+      <g>
         <use href="#s-boat2" transform="translate(6 9)" fill="#073740"/><use href="#s-boat2" fill="#f7faf9"/>
         <rect transform="translate(520 535) rotate(-152)" x="-22" y="-7" width="22" height="14" fill="#2f7fb8"/>
       </g>
-      <g class="o" data-k="ship" aria-label="화물선">
+      <g>
         <use href="#s-ship" transform="translate(12 18)" fill="#073740"/><use href="#s-ship" fill="#26383c"/>
         <g transform="translate(430 345) rotate(-17)"><path d="M-206-30H126Q176-27 206 0 176 27 126 30H-206Z" fill="#70817f"/><g id="cargo"></g><path d="M-200-32h34v64h-34z" fill="#fff"/><path d="M-190-18h12v36h-12z" fill="#26383c"/></g>
       </g>
       <use href="#s-plane" transform="translate(34 46)" fill="#073740" opacity=".6"/>
-      <g class="o" data-k="plane" aria-label="비행기">
+      <g>
         <use href="#s-plane" fill="#fff"/>
         <g transform="translate(300 140) rotate(24)"><path d="M104 0Q98 11 76 12H26L-22 100H-42L-16 12-66 9-86 38H-100L-90 0Z" fill="#d3dedf"/><path d="M-2-52h24v10H-2zM-2 42h24v10H-2z" fill="#63787c"/><path d="M86-6q9 6 0 12z" fill="#26383c"/></g>
       </g>
-      <g id="ink"></g>
-      <g id="tags"></g>
-    </svg>
-    <div class="panel">
-      <div class="flow">
-        <figure class="gt"><svg viewBox="0 0 900 640" aria-hidden="true"><use href="#ink"/></svg><figcaption><b>GT 이미지</b>직접 그은 선</figcaption></figure>
-        <figure class="model"><div aria-hidden="true">→<svg viewBox="0 0 56 60"><path d="M0 0 26 16V44L0 60ZM56 0 30 16V44L56 60Z"/></svg>→</div><figcaption><b>모델</b>GT로 학습</figcaption></figure>
-        <figure class="out"><svg viewBox="0 0 900 640" aria-hidden="true"><use href="#s-ship"/><use href="#s-plane"/><use href="#s-boat"/><use href="#s-boat2"/><use href="#s-tank1"/><use href="#s-tank2"/></svg><figcaption><b>추론 결과</b>객체 전체 분할</figcaption></figure>
-      </div>
-      <div class="hint">
-        <p><b>비행기에도 GT를 그어보세요</b>개념을 보여주는 그림이며, 실제 모델 추론은 아닙니다.</p>
-        <button type="button" id="reset">모두 지우기</button>
-      </div>
-    </div>
+        </g>
+        <g id="hits"></g>
+        <g id="ink"></g>
+        <g id="tags"></g>
+      </svg>
+      <figcaption class="note">비행기에도 GT 선을 그어보세요. <button type="button" id="reset">모두 지우기</button></figcaption>
+    </figure>
+    <figure class="model">
+      <h2>모델</h2>
+      <div class="net" aria-hidden="true">→<svg viewBox="0 0 50 92"><rect width="7" height="92"/><rect x="11" y="16" width="7" height="60"/><rect x="22" y="30" width="7" height="32"/><rect x="33" y="16" width="7" height="60"/><rect x="44" width="7" height="92"/></svg>→</div>
+      <figcaption class="note">GT로 학습</figcaption>
+    </figure>
+    <figure>
+      <h2>추론 결과</h2>
+      <svg viewBox="0 0 900 640" role="img" aria-label="GT를 그은 객체 전체가 흰색으로 분할된 결과">
+        <use href="#world"/><rect width="900" height="640" fill="#04181c" opacity=".84"/>
+        <g class="masks"><use href="#s-ship"/><use href="#s-plane"/><use href="#s-boat"/><use href="#s-boat2"/><use href="#s-tank1"/><use href="#s-tank2"/></g>
+      </svg>
+      <figcaption class="note">개념을 보여주는 그림이며, 실제 모델 추론은 아닙니다.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -310,12 +329,12 @@ footer .etc a { padding: 10px 0; }
   </div>
 </section>
 
-<section class="band pale" id="projects">
+<section class="band" id="projects">
   <div class="wrap">
     <h2>컴퓨터 비전 프로젝트</h2>
     <div class="list">
       <details class="p">
-        <summary><div><h3>MobileGeoVLM: 온디바이스 위성·항공 영상 VLM</h3><p class="kind">개인 프로젝트, Android 오프라인 추론</p></div></summary>
+        <summary><img src="assets/geovlm-refer.jpg" style="object-position:50% 22%" alt="" loading="lazy"><div><h3>MobileGeoVLM: 온디바이스 위성·항공 영상 VLM</h3><p class="kind">개인 프로젝트, Android 오프라인 추론</p></div></summary>
         <div class="split geo">
           <div>
             <dl class="why">
@@ -338,7 +357,7 @@ footer .etc a { padding: 10px 0; }
       </details>
 
       <details class="p">
-        <summary><div><h3>위장 객체(Camouflage) 검출</h3><p class="kind">석사 졸업논문, 스크리블 기반 약지도 학습</p></div></summary>
+        <summary><img src="assets/madica-compare.jpg" style="object-fit:none;object-position:0 -848px" alt="" loading="lazy"><div><h3>위장 객체(Camouflage) 검출</h3><p class="kind">석사 졸업논문, 스크리블 기반 약지도 학습</p></div></summary>
         <div class="split cod">
           <figure><img src="assets/madica-compare.jpg" width="1377" height="1011" loading="lazy" alt="위장 객체 이미지 6장에 대한 정답과 기존 방법 6종, 제안 모델의 분할 결과 비교"><figcaption>왼쪽부터 원본, 정답(GT), 지도 학습 3종, 약지도 학습 3종, 제안 모델(Ours)</figcaption></figure>
           <div>
@@ -353,7 +372,7 @@ footer .etc a { padding: 10px 0; }
       </details>
 
       <details class="p">
-        <summary><div><h3>UAV 객체 추적 모델 최적화</h3><p class="kind">개인 프로젝트, 파인튜닝과 PEFT 비교</p></div></summary>
+        <summary><img src="assets/uav-thumb.jpg" alt="" loading="lazy"><div><h3>UAV 객체 추적 모델 최적화</h3><p class="kind">개인 프로젝트, 파인튜닝과 PEFT 비교</p></div></summary>
         <div class="uav">
           <figure><video src="assets/uav-tracking.mp4#t=1" width="1422" height="374" muted loop playsinline controls preload="metadata" aria-label="드론 여러 대를 추적한 결과 영상. 왼쪽은 전체 파인튜닝, 오른쪽은 Adapter"></video><figcaption>왼쪽은 전체 파인튜닝, 오른쪽은 Adapter(PEFT) 추적 결과</figcaption></figure>
           <div class="split">
@@ -377,7 +396,7 @@ footer .etc a { padding: 10px 0; }
       </details>
 
       <details class="p">
-        <summary><div><h3>Underwater Image Segmentation with ControlNet</h3><p class="kind">학사 졸업논문, ControlNet 제로 컨볼루션 활용</p></div></summary>
+        <summary><img src="assets/underwater-whaleshark.jpg" style="object-position:100% 50%" alt="" loading="lazy"><div><h3>Underwater Image Segmentation with ControlNet</h3><p class="kind">학사 졸업논문, ControlNet 제로 컨볼루션 활용</p></div></summary>
         <div class="split cod">
           <figure><img src="assets/underwater-whaleshark.jpg" width="599" height="229" loading="lazy" alt="수중 영상에서 기준 모델은 고래상어를 놓치고 제안 모델은 정확히 분할한 비교 화면"><figcaption>기준 모델(왼쪽)이 놓친 대상을 제안 모델(오른쪽)은 계속 추적</figcaption></figure>
           <div>
@@ -392,7 +411,7 @@ footer .etc a { padding: 10px 0; }
       </details>
 
       <details class="p">
-        <summary><div><h3>SAM + Mamba Polyp Segmentation</h3><p class="kind">개인 프로젝트, PEFT 기반 경량화</p></div></summary>
+        <summary><img src="assets/polyp-architecture.jpg" style="object-position:0 50%" alt="" loading="lazy"><div><h3>SAM + Mamba Polyp Segmentation</h3><p class="kind">개인 프로젝트, PEFT 기반 경량화</p></div></summary>
         <div class="split cod">
           <figure><img src="assets/polyp-architecture.jpg" width="1400" height="532" loading="lazy" alt="고정된 SAM 이미지 인코더에 Mamba 블록과 LoRA를 결합한 모델 구조도"><figcaption>SAM 인코더는 고정하고 Mamba 블록, LoRA, 마스크 디코더를 학습</figcaption></figure>
           <div>
@@ -410,7 +429,7 @@ footer .etc a { padding: 10px 0; }
     <h2>HCI · LLM 시스템</h2>
     <div class="list">
       <details class="p">
-        <summary><div><h3>LLM·RAG 기반 사용자 작업 지원 시스템</h3><p class="kind">2025 CDE 학회 동계 포스터 발표</p></div></summary>
+        <summary><img src="assets/vr-after.jpg" alt="" loading="lazy"><div><h3>LLM·RAG 기반 사용자 작업 지원 시스템</h3><p class="kind">2025 CDE 학회 동계 포스터 발표</p></div></summary>
         <div class="split vr">
           <div>
             <dl class="why">
@@ -428,7 +447,7 @@ footer .etc a { padding: 10px 0; }
       </details>
 
       <details class="p">
-        <summary><div><h3>딥러닝과 프롬프트 기반 X-Ray 3D 재구성 및 대화형 분할 시스템</h3><p class="kind">2025 CDE 학회 하계 포스터 발표</p></div></summary>
+        <summary><img src="assets/xray-medical.jpg" style="object-position:0 100%" alt="" loading="lazy"><div><h3>딥러닝과 프롬프트 기반 X-Ray 3D 재구성 및 대화형 분할 시스템</h3><p class="kind">2025 CDE 학회 하계 포스터 발표</p></div></summary>
         <div class="split xr">
           <div>
             <dl class="why">
@@ -446,20 +465,22 @@ footer .etc a { padding: 10px 0; }
   </div>
 </section>
 
-<section class="cv" id="education">
-  <div class="award" id="awards">
-    <h2>수상</h2>
-    <p class="big">2위</p>
-    <h3 lang="en">Ground Cover Segmentation Challenge by Duality AI + Lunate AI</h3>
-    <p>2026.08, Kaggle. 가상 데이터를 기반으로 한 원격 탐사 영상 분할 모델</p>
-    <p><a class="go" href="https://www.kaggle.com/competitions/ground-cover-segmentation-challenge-by-duality-ai-lunate-ai/writeups/2th-place-solution" target="_blank" rel="noopener">Kaggle에서 솔루션 보기</a></p>
-  </div>
-  <div>
+<section class="band" id="education">
+  <div class="wrap">
+    <h2 id="awards">수상</h2>
+    <div class="award">
+      <p class="big">2위</p>
+      <div>
+        <h3 lang="en">Ground Cover Segmentation Challenge by Duality AI + Lunate AI</h3>
+        <p>2026.08, Kaggle. 가상 데이터를 기반으로 한 원격 탐사 영상 분할 모델</p>
+        <a class="go" href="https://www.kaggle.com/competitions/ground-cover-segmentation-challenge-by-duality-ai-lunate-ai/writeups/2th-place-solution" target="_blank" rel="noopener">Kaggle에서 솔루션 보기</a>
+      </div>
+    </div>
     <h2>학력</h2>
-    <ul>
-      <li><span>2024.09 – 2026.02</span><div><b>전남대학교</b><br>산업공학과 석사 졸업</div></li>
-      <li><span>2019.03 – 2024.08</span><div><b>전남대학교</b><br>산업공학과 학사 졸업</div></li>
-    </ul>
+    <div class="edu">
+      <p><span>2024.09 – 2026.02</span><b>전남대학교</b><br>산업공학과 석사 졸업</p>
+      <p><span>2019.03 – 2024.08</span><b>전남대학교</b><br>산업공학과 학사 졸업</p>
+    </div>
     <h2>보유 기술</h2>
     <p class="skills">Segmentation, Weakly Supervised Learning, Mamba, Transformer, Python, Git</p>
   </div>
@@ -467,13 +488,16 @@ footer .etc a { padding: 10px 0; }
 
 </main>
 
-<footer class="band sea" id="contact">
+<footer id="contact">
   <div class="wrap">
-    <div><h2>연락처</h2><a class="mail" href="mailto:yuyu3047@naver.com">yuyu3047@naver.com</a></div>
-    <div class="etc">
-      <a href="tel:010-9808-3047">010-9808-3047</a>
-      <a href="https://github.com/piyakks" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.notion.so/CV-0e452dff79a08375b7bf810c87123239?source=copy_link" target="_blank" rel="noopener">이력서 (Notion)</a>
+    <h2>연락처</h2>
+    <div>
+      <a class="mail" href="mailto:yuyu3047@naver.com">yuyu3047@naver.com</a>
+      <div class="etc">
+        <a href="tel:010-9808-3047">010-9808-3047</a>
+        <a href="https://github.com/piyakks" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.notion.so/CV-0e452dff79a08375b7bf810c87123239?source=copy_link" target="_blank" rel="noopener">이력서 (Notion)</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -482,7 +506,6 @@ footer .etc a { padding: 10px 0; }
 {
   const $ = s => document.querySelector(s);
   const map = $('#map'), ink = $('#ink');
-  const objects = [...map.querySelectorAll('.o')];
   const RED = '#ff2d16', BLUE = '#5aa2ff';
 
   // 배경 물결과 컨테이너
@@ -499,17 +522,18 @@ footer .etc a { padding: 10px 0; }
   $('#cargo').innerHTML = boxes;
 
   const NS = 'http://www.w3.org/2000/svg';
-  const flow = $('.flow'), tags = $('#tags');
+  const fig = $('.fig'), tags = $('#tags');
+  const names = { tank1: '저장 탱크 1', tank2: '저장 탱크 2', boat: '작은 배 1', boat2: '작은 배 2', ship: '화물선', plane: '비행기' };
   const labeled = new Set(); // GT 선이 지나간 객체
-  const maskOf = o => $(`.out use[href="#s-${o.dataset.k}"]`);
-  const infer = () => objects.forEach(o => maskOf(o).classList.toggle('on', labeled.has(o)));
+  const maskOf = k => $(`.masks use[href="#s-${k}"]`);
+  const infer = () => Object.keys(names).forEach(k => maskOf(k).classList.toggle('on', labeled.has(k)));
 
   // 선을 다 그은 뒤에야 모델을 거쳐 추론 결과가 나온다
   let timer;
   const run = () => {
     clearTimeout(timer);
-    flow.classList.add('run');
-    timer = setTimeout(() => { flow.classList.remove('run'); infer(); }, 900);
+    fig.classList.add('run');
+    timer = setTimeout(() => { fig.classList.remove('run'); infer(); }, 900);
   };
 
   const line = (d, color) => {
@@ -520,24 +544,31 @@ footer .etc a { padding: 10px 0; }
     return p;
   };
   // 선이 시작된 곳에 GT 라벨 종류를 표시
-  const tag = (p, lift = 16) => {
+  const tag = (p, lift = 18) => {
     const { x, y } = p.getPointAtLength(0), t = document.createElementNS(NS, 'text');
-    t.setAttribute('x', Math.min(x, 800));
-    t.setAttribute('y', Math.max(y - lift, 50));
+    t.setAttribute('x', Math.min(x, 780));
+    t.setAttribute('y', Math.max(y - lift, 34));
     t.textContent = p.getAttribute('stroke') === RED ? 'GT: 객체' : 'GT: 배경';
     tags.append(t);
   };
 
-  for (const o of objects) {
+  // 선이 닿는 영역. 키보드로는 Enter를 누르면 짧은 GT 선을 긋는다
+  for (const k in names) {
+    const o = document.createElementNS(NS, 'use');
+    o.setAttribute('href', `#s-${k}`);
+    o.setAttribute('class', 'o');
     o.setAttribute('tabindex', 0);
     o.setAttribute('role', 'button');
+    o.setAttribute('aria-label', `${names[k]}에 GT 선 긋기`);
+    o.dataset.k = k;
+    $('#hits').append(o);
     o.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      if (labeled.has(o)) return;
-      const b = maskOf(o).getBBox();
+      if (labeled.has(k)) return;
+      const b = maskOf(k).getBBox();
       tag(line(`M${b.x + b.width / 2 - 16} ${b.y + b.height / 2}q8-10 16 0t16 0`, RED));
-      labeled.add(o);
+      labeled.add(k);
       run();
     });
   }
@@ -550,7 +581,7 @@ footer .etc a { padding: 10px 0; }
   };
   const touch = e => {
     const o = document.elementFromPoint(e.clientX, e.clientY)?.closest('.o');
-    if (o) { labeled.add(o); stroke.setAttribute('stroke', RED); }
+    if (o) { labeled.add(o.dataset.k); stroke.setAttribute('stroke', RED); }
   };
   map.addEventListener('pointerdown', e => {
     if (e.button) return;
@@ -575,7 +606,7 @@ footer .etc a { padding: 10px 0; }
 
   $('#reset').addEventListener('click', () => {
     clearTimeout(timer);
-    flow.classList.remove('run');
+    fig.classList.remove('run');
     ink.replaceChildren();
     tags.replaceChildren();
     labeled.clear();
@@ -584,7 +615,7 @@ footer .etc a { padding: 10px 0; }
 
   // 첫 화면 예시: 화물선 위의 스크리블
   tag(line('M262 398C300 366 330 408 368 372S440 366 470 336 540 338 584 296', RED), 62);
-  labeled.add($('.o[data-k=ship]'));
+  labeled.add('ship');
   infer();
 
   // 화면에 보일 때만 영상 재생

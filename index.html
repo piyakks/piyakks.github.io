@@ -54,8 +54,8 @@ nav { display: flex; gap: clamp(14px, 3vw, 34px); font-weight: 600; font-size: 1
 nav a:hover { box-shadow: inset 0 -3px var(--red); }
 
 /* 첫 화면 */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(calc(100vh - 60px), 680px); overflow: hidden; }
-.intro { padding: 56px 24px 56px var(--gutter); align-self: center; position: relative; z-index: 1; }
+.hero { overflow: hidden; }
+.intro { padding: 48px var(--gutter); }
 h1 { font-size: clamp(44px, 5vw, 68px); font-weight: 800; }
 .role { font-size: 18px; font-weight: 600; color: var(--foam); margin-top: 6px; }
 .lead { font-size: clamp(21px, 2vw, 27px); font-weight: 700; line-height: 1.42; margin-top: 30px; letter-spacing: -.015em; max-width: 19em; }
@@ -65,14 +65,14 @@ h1 { font-size: clamp(44px, 5vw, 68px); font-weight: 800; }
 .links a:hover { border-color: #fff; background: var(--sea-deep); }
 .links a:first-child { background: var(--red); border-color: var(--red); color: var(--ink); }
 .links a:first-child:hover { background: #ff7869; border-color: #ff7869; }
-.scene { display: flex; flex-direction: column; }
-#map { display: block; flex: 1 1 400px; width: 100%; height: 0; min-height: 340px; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.scene { display: flex; }
+#map { display: block; flex: 3 1 0; height: clamp(400px, 38vw, 600px); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .o:focus-visible { outline-color: #fff; }
 #ink path { fill: none; stroke-width: var(--w, 9); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 #tags text { fill: #fff; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: var(--sea-deep); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
 /* GT → 모델 → 추론 */
-.panel { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; background: var(--sea-deep); padding: 18px 24px; }
-.flow { flex: 1 1 400px; max-width: 480px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
+.panel { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; align-content: center; flex: 2 1 0; background: var(--sea-deep); padding: 24px var(--gutter) 24px 32px; }
+.flow { flex: 1 1 100%; max-width: 520px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
 .flow svg { display: block; width: 100%; aspect-ratio: 900 / 640; background: #000; border: 2px solid #fff; }
 .flow .gt svg { --w: 24; border-color: var(--red); }
 .flow figcaption { color: var(--foam); font-size: 13px; line-height: 1.4; margin-top: 6px; }
@@ -167,14 +167,19 @@ footer .mail { display: inline-block; font-size: clamp(22px, 3vw, 38px); font-we
 footer .etc { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: flex-end; font-weight: 600; }
 footer .etc a { padding: 10px 0; }
 
-@media (min-width: 1600px) { .hero { min-height: min(calc(100vh - 60px), 800px); } }
+@media (min-width: 901px) {
+  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 72px); align-items: start; }
+  .intro > * { grid-column: 1; }
+  .intro .lead { grid-column: 2; grid-row: 1 / span 2; margin-top: 10px; max-width: none; }
+  .intro .bio { grid-column: 2; grid-row: 3; max-width: 44em; }
+  .intro .links { grid-row: 3; margin-top: 20px; }
+}
 @media (max-width: 900px) {
-  .hero, .papers, .geo, .cod, .uav .split, .vr, .xr, .cv, footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hero { min-height: 0; }
+  .papers, .geo, .cod, .uav .split, .vr, .xr, .cv, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .intro { padding: 44px var(--gutter) 28px; }
-  #map { flex: none; height: auto; min-height: 0; aspect-ratio: 900 / 640; }
-  .panel { padding: 20px var(--gutter) 24px; }
-  .flow { flex-basis: 100%; }
+  .scene { flex-direction: column; }
+  #map { flex: none; width: 100%; height: auto; aspect-ratio: 900 / 640; }
+  .panel { flex: none; padding: 20px var(--gutter) 24px; }
   .cod figure { order: 2; }
   footer .etc { justify-content: flex-start; }
 }

@@ -137,6 +137,7 @@ figcaption { font-size: 14px; line-height: 1.5; color: var(--sub); margin-top: 8
 .tabs img { border: 7px solid #101718; border-radius: 14px; width: 100%; }
 .cod { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .cod img { width: 100%; }
+.cod .whale { aspect-ratio: 598 / 230; object-fit: cover; object-position: 0 45.5%; } /* GIF 위아래 검은 여백 숨김 */
 .hit { margin-top: 26px; }
 .hit p:last-child { margin-top: 6px; }
 .hit .big { color: var(--red-ink); }
@@ -405,7 +406,7 @@ footer .wrap > * { border: 0; padding: 48px 0; }
       <details class="p">
         <summary><img src="assets/underwater-whaleshark.jpg" style="object-position:100% 50%" alt="" loading="lazy"><div><h3>Underwater Image Segmentation with ControlNet</h3><p class="kind">학사 졸업논문, ControlNet 제로 컨볼루션 활용</p></div></summary>
         <div class="split cod">
-          <figure><img src="assets/underwater-whaleshark.jpg" width="599" height="229" loading="lazy" alt="수중 영상에서 기준 모델은 고래상어를 놓치고 제안 모델은 정확히 분할한 비교 화면"><figcaption>기준 모델(왼쪽)이 놓친 대상을 제안 모델(오른쪽)은 계속 추적</figcaption></figure>
+          <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/underwater-whaleshark.jpg"><img class="whale" src="assets/underwater-whaleshark.gif" width="599" height="448" loading="lazy" alt="수중 영상에서 기준 모델은 고래상어를 놓치고 제안 모델은 끝까지 분할하는 비교 영상"></picture><figcaption>기준 모델(왼쪽)이 놓친 대상을 제안 모델(오른쪽)은 계속 추적</figcaption></figure>
           <div>
             <dl class="why">
               <div><dt>문제</dt><dd>수중 데이터가 부족하고 색상이 왜곡됩니다.</dd></div>

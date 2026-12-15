@@ -132,7 +132,7 @@ figcaption { font-size: 14px; line-height: 1.5; color: var(--sub); margin-top: 8
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin-top: 28px; }
 .stats span { display: block; font-size: 14px; color: var(--sub); }
 .split { display: grid; gap: clamp(28px, 4vw, 52px); align-items: start; }
-.geo, .vr, .xr { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.geo, .xr { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .tabs img { border: 7px solid #101718; border-radius: 14px; width: 100%; }
 .cod { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -148,11 +148,23 @@ figcaption { font-size: 14px; line-height: 1.5; color: var(--sub); margin-top: 8
 .bar { display: grid; grid-template-columns: 7em 1fr; gap: 10px; align-items: center; font-size: 15px; margin-top: 6px; }
 .bar i { display: flex; align-items: center; justify-content: flex-end; height: 28px; padding-right: 9px; background: #8fa3a7; color: var(--ink); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 68px; white-space: nowrap; }
 .bar i.a { background: var(--sea); color: #fff; }
-.talk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.talk img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.say { grid-column: 1 / -1; background: #fff; border-radius: 4px; padding: 14px 18px; display: grid; grid-template-columns: auto auto 1fr; gap: 6px 14px; align-items: center; font-weight: 700; }
-.say s { text-decoration: none; color: var(--red-ink); }
-.say span { font-weight: 500; font-size: 14px; color: var(--sub); display: block; }
+.flow { list-style: none; margin: 32px 0 0; padding: 0; }
+.flow > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 16px clamp(24px, 3vw, 40px); padding: 24px 0; border-top: 1px solid var(--line); }
+.flow h4 { font-size: 18px; line-height: 1.35; }
+.flow h4 + p { font-size: 15px; margin-top: 6px; }
+.pair { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 12px; }
+.pair > i, .find > i { font-style: normal; font-weight: 700; font-size: 20px; text-align: center; align-self: center; }
+.pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
+.pair b, .find figcaption b { display: block; color: var(--ink); font-size: 16px; line-height: 1.45; }
+.find { display: grid; grid-template-columns: minmax(0, 3fr) 24px minmax(0, 8fr); gap: 12px; }
+.find img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.db { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-self: center; background: #fff; border-radius: 4px; padding: 14px; }
+.db p { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; color: var(--sub); }
+.db div { text-align: center; font-size: 14px; font-weight: 700; line-height: 1.5; border: 3px solid transparent; border-radius: 4px; padding: 6px 2px; }
+.db div.hit-step { border-color: var(--red); color: var(--red-ink); }
+.db svg { display: block; width: 100%; max-width: 110px; margin: 0 auto 4px; }
+.db div:not(.hit-step) svg { opacity: .4; }
+.db div:not(.hit-step) { color: var(--sub); font-weight: 500; }
 .xr .in { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
 .xr .in img { width: 112px; flex: none; }
 .xr .in p { font-size: 15px; }
@@ -186,7 +198,7 @@ footer .wrap > * { border: 0; padding: 48px 0; }
   .net svg { width: 40px; }
 }
 @media (max-width: 720px) {
-  .intro, .paper, .geo, .cod, .uav .split, .vr, .xr { grid-template-columns: minmax(0, 1fr); }
+  .intro, .paper, .geo, .cod, .uav .split, .xr, .flow > li { grid-template-columns: minmax(0, 1fr); }
   .bio { margin-top: 16px; }
   .fig { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 22px; }
   .fig figure { grid-row: auto; grid-template-rows: none; }
@@ -202,8 +214,11 @@ footer .wrap > * { border: 0; padding: 48px 0; }
   #tags text { font-size: 32px; }
 }
 @media (max-width: 480px) {
-  .edu, .say { grid-template-columns: 1fr; }
-  .say i { display: none; }
+  .edu, .find { grid-template-columns: minmax(0, 1fr); }
+  .find > i { transform: rotate(90deg); }
+  .find img { aspect-ratio: 16 / 10; }
+  .pair { grid-template-columns: 1fr 14px 1fr; gap: 8px; }
+  .db { padding: 10px; gap: 4px; }
   h1 span { display: block; margin: 8px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -438,19 +453,46 @@ footer .wrap > * { border: 0; padding: 48px 0; }
     <div class="list">
       <details class="p">
         <summary><img src="assets/vr-after.jpg" alt="" loading="lazy"><div><h3>LLM·RAG 기반 사용자 작업 지원 시스템</h3><p class="kind">2025 CDE 학회 동계 포스터 발표</p></div></summary>
-        <div class="split vr">
-          <div>
-            <dl class="why">
-              <div><dt>문제</dt><dd>작업 중 문제가 생기면 외부 도움 없이 해결하기 어렵습니다.</dd></div>
-              <div><dt>해결</dt><dd>VR에서 키워드 몇 자만 입력하면 LLM이 질문을 완성합니다. 작업 상태 이미지와 RAG로 찾은 매뉴얼을 바탕으로 다음 할 일을 알려줍니다.</dd></div>
-            </dl>
-            <p style="margin-top:14px"><a class="go" href="https://github.com/piyakks/manufacturing_with_gpt" target="_blank" rel="noopener">GitHub에서 보기</a></p>
-          </div>
-          <div class="talk">
-            <div class="say"><div><span>입력한 키워드</span><s>“blu wher”</s></div><i aria-hidden="true">→</i><div><span>LLM이 완성한 질문</span>“Where should I place the blue block”</div></div>
-            <figure><img src="assets/vr-before.jpg" width="460" height="360" loading="lazy" alt="VR 공간에서 파란 블록이 빠진 소마 큐브"><figcaption>다음 블록의 위치를 모르는 상태</figcaption></figure>
-            <figure><img src="assets/vr-after.jpg" width="460" height="345" loading="lazy" alt="LLM 답변에 따라 파란 블록을 끼운 소마 큐브"><figcaption>답변을 보고 파란 블록을 조립</figcaption></figure>
-          </div>
+        <div>
+          <dl class="why">
+            <div><dt>문제</dt><dd>VR에서 혼자 작업하다 막히면 LLM에 물어볼 수 있지만, 긴 질문을 입력하기 어렵습니다. 매뉴얼 전체를 프롬프트에 넣으면 길이와 API 비용이 늘고 답변도 불안정해집니다.</dd></div>
+            <div><dt>해결</dt><dd>키워드 몇 자만 입력하면 LLM이 질문을 완성합니다. 매뉴얼은 RAG로 검색해, 지금 작업에 필요한 두 단계만 LLM에 전달합니다.</dd></div>
+            <div><dt>실험</dt><dd>VR에서 소마 큐브를 조립하다가 파란 블록을 놓을 자리를 모르는 상황에 적용했습니다.</dd></div>
+          </dl>
+          <ol class="flow">
+            <li>
+              <div><h4>1. 키워드로 질문 완성</h4><p>질문 생성 LLM이 줄여 쓴 키워드를 작업에 맞는 문장으로 바꿉니다.</p></div>
+              <div class="pair">
+                <figure><img src="assets/vr-keyboard.jpg" width="707" height="416" loading="lazy" alt="VR 공간에서 컨트롤러 두 개로 가상 키보드를 누르는 화면"><figcaption>컨트롤러로 입력한 키워드<b lang="en">“blu wher”</b></figcaption></figure>
+                <i aria-hidden="true">→</i>
+                <figure><img src="assets/vr-question.jpg" width="712" height="414" loading="lazy" alt="왼손 컨트롤러 위 화면에 입력한 키워드와 완성된 질문이 표시된 모습"><figcaption>왼손 화면에 뜬 완성된 질문<b lang="en">“Where should I place the blue block?”</b></figcaption></figure>
+              </div>
+            </li>
+            <li>
+              <div><h4>2. 매뉴얼에서 필요한 단계 검색 (RAG)</h4><p>단계별 이미지와 설명을 CLIP으로 임베딩해 DB로 만들어 둡니다. 질문과 현재 작업 이미지가 들어오면 FAISS로 현재 단계와 다음 단계를 찾습니다.</p></div>
+              <div class="find">
+                <figure><img src="assets/vr-before.jpg" width="460" height="360" loading="lazy" alt="파란 블록이 빠진 소마 큐브"><figcaption>현재 작업 이미지<b>+ 완성된 질문</b></figcaption></figure>
+                <i aria-hidden="true">→</i>
+                <div class="db" role="img" aria-label="작업 매뉴얼 DB의 조립 단계 네 개 중 현재 단계와 다음 단계 두 개가 검색된 그림">
+                  <p>작업 매뉴얼 DB (단계별 이미지 + 설명)</p>
+                  <div><svg viewBox="-50 -112 120 116"><g id="soma1"><path fill="#4a5c60" d="M-30-45-8-53-23-64-45-56ZM-8-53 14-61-1-72-23-64Z"/><path fill="#1b282b" d="M-30-22-45-33-45-56-30-45Z"/><path fill="#2e3f43" d="M-30-22 14-38 14-61-30-45Z"/><path fill="#ffec5c" d="M0-23 66-47 51-58-15-34ZM-15-34 7-42-8-53-30-45Z"/><path fill="#d9b800" d="M0 0-30-22-30-45 0-23Z"/><path fill="#f5d522" d="M0 0 66-24 66-47 0-23Z"/></g></svg>이전</div>
+                  <div><svg viewBox="-50 -112 120 116"><g id="soma2"><use href="#soma1"/><path fill="#f07bee" d="M7-88 29-96 14-107-8-99Z"/><path fill="#b02bae" d="M7-42-8-53-8-99 7-88Z"/><path fill="#dc45da" d="M7-42 29-50 29-96 7-88Z"/></g></svg>이전</div>
+                  <div class="hit-step"><svg viewBox="-50 -112 120 116"><g id="soma3"><use href="#soma2"/><path fill="#6be86b" d="M22-54 44-62 29-73 7-65ZM44-85 66-93 51-104 29-96Z"/><path fill="#1c9a1c" d="M22-31 7-42 7-65 22-54ZM44-62 29-73 29-96 44-85Z"/><path fill="#2fcb2f" d="M22-31 66-47 66-93 44-85 44-62 22-54Z"/></g></svg>현재 단계</div>
+                  <div class="hit-step"><svg viewBox="-50 -112 120 116"><use href="#soma3"/><path fill="#6f9dff" d="M-15-57 7-65-8-76-30-68ZM0-69 44-85 29-96-15-80Z"/><path fill="#1540b0" d="M0-23-30-45-30-68-15-57-15-80 0-69Z"/><path fill="#2a62ee" d="M0-23 22-31 22-54 44-62 44-85 0-69Z"/></svg>다음 단계</div>
+                  <p>표시한 두 단계만 프롬프트에 포함</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div><h4>3. 답변을 보고 조립</h4><p>답변 생성 LLM이 검색된 두 단계를 근거로 할 일을 알려주고, 답변은 작업 공간 안에 표시됩니다.</p></div>
+              <div class="pair">
+                <figure><img src="assets/vr-answer.jpg" style="object-position:50% 0" width="469" height="361" loading="lazy" alt="VR 작업 공간의 흰 패널에 LLM 답변이 표시된 화면"><figcaption>작업 공간에 표시된 답변<b>“파란 블록을 초록 블록 위, 보라 블록 옆에 놓으세요. 노란 블록에 닿아야 합니다.” (번역)</b></figcaption></figure>
+                <i aria-hidden="true">→</i>
+                <figure><img src="assets/vr-after.jpg" width="460" height="345" loading="lazy" alt="답변에 따라 파란 블록을 끼운 소마 큐브"><figcaption>답변대로 파란 블록을 조립한 결과</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+          <p><a class="go" href="https://github.com/piyakks/manufacturing_with_gpt" target="_blank" rel="noopener">GitHub에서 보기</a></p>
         </div>
       </details>
 
